@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Favorite Things Party Invitation</title>
+<meta name="description" content="A Favorite Things Christmas party invitation you can send by text.">
+<meta property="og:title" content="You're invited to a Favorite Things Party">
+<meta property="og:description" content="Tap to see the details and RSVP.">
+<meta property="og:image" content="bg.jpg">
+<meta name="theme-color" content="#f3e6d3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--red:#a83632;--sage:#8f9468;--ink:#523c24;--paper:#f6ecdc;--line:#d9c8ae}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#efe3cf;color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;display:flex;justify-content:center}
+.wrap{width:100%;max-width:480px;padding:16px 14px 40px}
+.hidden{display:none!important}
+
+/* invitation card */
+.card{position:relative;width:100%;aspect-ratio:5/7;background:url(bg.jpg) center/cover no-repeat;border-radius:6px;box-shadow:0 10px 30px rgba(82,60,36,.18);overflow:hidden;opacity:0;transform:translateY(10px);animation:in .9s ease .1s forwards}
+@keyframes in{to{opacity:1;transform:none}}
+.card .txt{position:absolute;left:8%;right:8%;top:12%;text-align:center}
+.title{font-family:'Great Vibes',cursive;color:var(--red);font-size:clamp(44px,13.5vw,62px);line-height:1;font-weight:400}
+.party{letter-spacing:.42em;color:var(--sage);font-size:clamp(22px,6.6vw,31px);margin:6px 0 10px;padding-left:.42em;font-weight:500}
+.cap{text-transform:uppercase;letter-spacing:.12em;font-size:clamp(11.5px,3.3vw,14px);margin:6px 0;font-weight:500}
+.it{max-width:84%;margin-left:auto!important;margin-right:auto!important;font-style:italic;font-size:clamp(13px,3.8vw,16px);margin:10px 0;line-height:1.35}
+.small{font-size:clamp(10.5px,3vw,12.5px)}
+.twinkle{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 20% 4%,rgba(255,230,150,.55),transparent 7%),radial-gradient(circle at 52% 5%,rgba(255,230,150,.5),transparent 6%),radial-gradient(circle at 78% 3%,rgba(255,230,150,.5),transparent 6%);animation:tw 2.6s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.25}to{opacity:.9}}
+
+/* buttons */
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 12px;border-radius:30px;border:1px solid var(--line);background:#fffaf2;color:var(--ink);font:600 16px 'Cormorant Garamond',serif;text-decoration:none;cursor:pointer;letter-spacing:.03em}
+.btn.main{background:var(--red);border-color:var(--red);color:#fff;grid-column:1/-1;font-size:18px}
+.btn.sage{background:var(--sage);border-color:var(--sage);color:#fff}
+.btn.full{grid-column:1/-1}
+.btn:active{transform:scale(.98)}
+h2{font-family:'Great Vibes',cursive;color:var(--red);font-weight:400;font-size:40px;text-align:center;margin:26px 0 4px}
+.sub{text-align:center;font-style:italic;font-size:17px;margin-bottom:16px}
+.panel{background:#fffaf2;border:1px solid var(--line);border-radius:14px;padding:18px 16px;margin-top:16px}
+label{display:block;font-weight:600;font-size:15px;letter-spacing:.04em;margin:12px 0 4px}
+label span{font-weight:400;font-style:italic;opacity:.8}
+input,textarea,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font:17px 'Cormorant Garamond',serif;color:var(--ink)}
+input:focus,textarea:focus{outline:2px solid #e2c9a3;border-color:#c9ab80}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.note{font-size:14px;font-style:italic;opacity:.85;margin-top:10px;line-height:1.4}
+.linkbox{word-break:break-all;font-size:14px;background:#fff;border:1px dashed var(--line);border-radius:10px;padding:10px;margin-top:10px}
+.choice{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.choice .btn{min-height:44px;font-size:15px}
+.fav{background:url(card-bg.jpg) center top/cover;border-radius:6px;padding:22% 9% 46%;box-shadow:0 10px 30px rgba(82,60,36,.18)}
+.fav h3{font-family:'Great Vibes',cursive;color:var(--red);font-weight:400;font-size:clamp(34px,10vw,46px);text-align:center;line-height:1}
+.fav .about{text-align:center;letter-spacing:.3em;color:var(--sage);font-size:13px;margin:6px 0 10px;font-weight:600}
+.fav label{margin:7px 0 0;font-size:12.5px;text-transform:uppercase;letter-spacing:.1em}
+.fav input{background:transparent;border:0;border-bottom:1px solid #b9a48c;border-radius:0;padding:4px 2px;font-size:17px}
+.fav input:focus{outline:none;border-bottom-color:var(--red)}
+.foot{text-align:center;font-size:13px;opacity:.7;margin-top:28px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:20px;font-size:15px;opacity:0;transition:.3s;pointer-events:none}
+.toast.show{opacity:.95}
+.demo-tag{text-align:center;font-size:13px;letter-spacing:.15em;text-transform:uppercase;color:var(--sage);margin-bottom:10px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ========== GUEST VIEW ========== -->
+<section id="view" class="hidden">
+  <div id="demoTag" class="demo-tag hidden">Demo invitation</div>
+  <div class="card" id="card">
+    <div class="twinkle"></div>
+    <div class="txt">
+      <div class="title">Favorite Things</div>
+      <div class="party">PARTY</div>
+      <div class="cap" id="vHost"></div>
+      <div class="cap" id="vWhen"></div>
+      <div class="it" id="vBring"></div>
+      <div class="cap small" id="vAddr"></div>
+      <div class="cap small" id="vRsvp"></div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn main" id="rsvpBtn">RSVP</button>
+    <button class="btn" id="calBtn">Add to calendar</button>
+    <a class="btn" id="mapBtn" target="_blank" rel="noopener">Directions</a>
+    <button class="btn sage full" id="favBtn">Fill my Favorite Things card</button>
+  </div>
+  <p class="note" id="vNote" style="text-align:center"></p>
+
+  <!-- RSVP panel -->
+  <div class="panel hidden" id="rsvpPanel">
+    <label>Your name</label>
+    <input id="rName" autocomplete="name" placeholder="Your name">
+    <div class="choice" style="grid-template-columns:1fr 1fr">
+      <button class="btn" data-ans="yes">I'll be there</button>
+      <button class="btn" data-ans="no">Can't make it</button>
+    </div>
+    <p class="note">This opens a message to the host, ready to send.</p>
+    <div class="choice" id="rsvpSend"></div>
+  </div>
+
+  <!-- Favorites panel -->
+  <div class="hidden" id="favPanel">
+    <p class="sub" style="margin-top:22px">Fill it in and send it to the host, so they know what you love.</p>
+    <div class="fav">
+      <h3>My Favorite Things</h3>
+      <div class="about">A LITTLE ABOUT ME</div>
+      <div id="favFields"></div>
+    </div>
+    <div class="choice" id="favSend" style="margin-top:14px"></div>
+  </div>
+</section>
+
+<!-- ========== HOST CREATE ========== -->
+<section id="create" class="hidden">
+  <h2>Create your invitation</h2>
+  <p class="sub">Fill this in, then send the link by text.</p>
+  <div class="panel">
+    <label>Host name</label>
+    <input id="fHost" placeholder="Emily">
+    <div class="row">
+      <div><label>Date</label><input id="fDate" type="date"></div>
+      <div><label>Time</label><input id="fTime" type="time" value="19:00"></div>
+    </div>
+    <label>What to bring</label>
+    <textarea id="fBring" rows="2">Bring 3 favorite things under $10 each and go home with 3 new ones!</textarea>
+    <label>Address</label>
+    <input id="fAddr" placeholder="123 Holly Lane, Anytown">
+    <label>RSVP by text <span>(phone, with country code, e.g. +1 555 123 4567)</span></label>
+    <input id="fPhone" type="tel" placeholder="+1 555 123 4567">
+    <label>RSVP by email <span>(optional)</span></label>
+    <input id="fEmail" type="email" placeholder="you@email.com">
+    <label>Extra note <span>(optional)</span></label>
+    <input id="fNote" placeholder="Cozy dress code. Cookies and cocoa provided!">
+    <div class="actions">
+      <button class="btn" id="previewBtn">Preview</button>
+      <button class="btn main" style="grid-column:auto" id="makeBtn">Create link</button>
+    </div>
+    <div id="out" class="hidden">
+      <p class="note">Your invitation link. Send it by text, WhatsApp or email:</p>
+      <div class="linkbox" id="outLink"></div>
+      <div class="actions">
+        <button class="btn" id="copyBtn">Copy link</button>
+        <button class="btn sage" id="shareBtn">Share</button>
+      </div>
+    </div>
+    <p class="note">Your details are stored only inside the link you send. Nothing is saved on any server. RSVP replies come straight to your phone or email.</p>
+  </div>
+  <div class="actions"><a class="btn full" href="#demo">See a demo invitation</a></div>
+</section>
+
+<p class="foot">Made with love by ZKDigitalCraft</p>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const FAV=["Name","Color","Snack","Sweet treat","Drink","Coffee or tea order","Candle scent","Store","Restaurant","Flower","Little luxury"];
+const DEMO={h:"Emily",d:"",t:"19:00",b:"Bring 3 favorite things under $10 each and go home with 3 new ones!",a:"123 Holly Lane, Anytown",p:"+15551234567",e:"",n:"Cozy sweaters welcome. Cocoa and cookies on me!"};
+
+function enc(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function dec(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return JSON.parse(decodeURIComponent(escape(atob(s))))}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
+function nextSat(){const d=new Date();d.setDate(d.getDate()+((6-d.getDay()+7)%7||7));return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function fmtDate(d){if(!d)return'';const x=new Date(d+'T12:00');return x.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}
+function fmtTime(t){if(!t)return'';let[h,m]=t.split(':').map(Number);const ap=h>=12?'PM':'AM';h=h%12||12;return h+(m?':'+String(m).padStart(2,'0'):'')+' '+ap}
+function digits(p){return (p||'').replace(/[^\d]/g,'')}
+const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent);
+
+let D=null;
+
+function route(){
+  const h=location.hash.slice(1);
+  if(h==='demo'){D={...DEMO,d:nextSat()};showView(true);return}
+  if(h.startsWith('i=')){try{D=dec(h.slice(2));showView(false);return}catch(e){}}
+  showCreate();
+}
+window.addEventListener('hashchange',route);
+
+function showView(demo){
+  $('create').classList.add('hidden');$('view').classList.remove('hidden');
+  $('demoTag').classList.toggle('hidden',!demo);
+  $('vHost').textContent=D.h?'Hosted by '+D.h:'';
+  $('vWhen').textContent=[fmtDate(D.d),fmtTime(D.t)].filter(Boolean).join(' · ');
+  $('vBring').textContent=D.b||'';
+  $('vAddr').textContent=D.a||'';
+  $('vRsvp').textContent=D.h?'RSVP to '+D.h:'';
+  $('vNote').textContent=D.n||'';
+  $('mapBtn').href=D.a?(isIOS?'https://maps.apple.com/?q=':'https://www.google.com/maps/search/?api=1&query=')+encodeURIComponent(D.a):'#';
+  $('mapBtn').classList.toggle('hidden',!D.a);
+  document.title=(D.h?D.h+"'s ":'')+'Favorite Things Party';
+  buildSend('rsvpSend',rsvpMsg);buildSend('favSend',favMsg);
+  if(!$('favFields').children.length){FAV.forEach((f,i)=>{const l=document.createElement('label');l.textContent=f;const inp=document.createElement('input');inp.id='fav'+i;l.htmlFor=inp.id;$('favFields').append(l,inp)})}
+  window.scrollTo(0,0);
+}
+
+let answer='yes';
+document.querySelectorAll('[data-ans]').forEach(b=>b.onclick=()=>{answer=b.dataset.ans;document.querySelectorAll('[data-ans]').forEach(x=>x.classList.toggle('sage',x===b))});
+
+function rsvpMsg(){const n=$('rName').value.trim()||'A guest';return answer==='yes'?`Hi ${D.h||''}! ${n} here. I'll be at the Favorite Things Party on ${fmtDate(D.d)}. Can't wait!`:`Hi ${D.h||''}! ${n} here. So sorry, I can't make the Favorite Things Party on ${fmtDate(D.d)}. Have a wonderful time!`}
+function favMsg(){const lines=FAV.map((f,i)=>{const v=$('fav'+i).value.trim();return v?`${f}: ${v}`:''}).filter(Boolean);return `My Favorite Things\n\n${lines.join('\n')}`}
+
+function buildSend(id,fn){
+  const box=$(id);box.innerHTML='';
+  const ph=digits(D.p);
+  const opts=[];
+  if(ph){opts.push(['Text',()=>location.href=`sms:${ph}${isIOS?'&':'?'}body=${encodeURIComponent(fn())}`]);
+         opts.push(['WhatsApp',()=>window.open(`https://wa.me/${ph}?text=${encodeURIComponent(fn())}`,'_blank')]);}
+  if(D.e)opts.push(['Email',()=>location.href=`mailto:${D.e}?subject=${encodeURIComponent('Favorite Things Party')}&body=${encodeURIComponent(fn())}`]);
+  if(!opts.length)opts.push(['Copy message',()=>{navigator.clipboard.writeText(fn());toast('Copied')}]);
+  box.style.gridTemplateColumns=`repeat(${opts.length},1fr)`;
+  opts.forEach(([t,f])=>{const b=document.createElement('button');b.className='btn';b.textContent=t;b.onclick=f;box.append(b)});
+}
+
+$('rsvpBtn').onclick=()=>{$('rsvpPanel').classList.toggle('hidden');$('favPanel').classList.add('hidden');$('rsvpPanel').scrollIntoView({behavior:'smooth'})};
+$('favBtn').onclick=()=>{$('favPanel').classList.toggle('hidden');$('rsvpPanel').classList.add('hidden');$('favPanel').scrollIntoView({behavior:'smooth'})};
+
+$('calBtn').onclick=()=>{
+  if(!D.d){toast('No date set');return}
+  const [y,m,d]=D.d.split('-');const [hh,mm]=(D.t||'19:00').split(':');
+  const start=`${y}${m}${d}T${hh}${mm}00`;
+  const endH=String(Math.min(23,Number(hh)+3)).padStart(2,'0');
+  const end=`${y}${m}${d}T${endH}${mm}00`;
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ZKDigitalCraft//Invite//EN','BEGIN:VEVENT',
+    'UID:'+Date.now()+'@zkdigitalcraft','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z',
+    'DTSTART:'+start,'DTEND:'+end,'SUMMARY:'+(D.h?D.h+"'s ":'')+'Favorite Things Party',
+    'LOCATION:'+(D.a||'').replace(/,/g,'\\,'),'DESCRIPTION:'+(D.b||'').replace(/,/g,'\\,'),'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const blob=new Blob([ics],{type:'text/calendar'});const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='favorite-things-party.ics';document.body.append(a);a.click();a.remove();
+};
+
+/* create */
+function showCreate(){$('view').classList.add('hidden');$('create').classList.remove('hidden');if(!$('fDate').value)$('fDate').value=nextSat()}
+function formData(){return{h:$('fHost').value.trim(),d:$('fDate').value,t:$('fTime').value,b:$('fBring').value.trim(),a:$('fAddr').value.trim(),p:$('fPhone').value.trim(),e:$('fEmail').value.trim(),n:$('fNote').value.trim()}}
+function linkFor(o){return location.origin+location.pathname+'#i='+enc(o)}
+$('previewBtn').onclick=()=>window.open(linkFor(formData()),'_blank');
+$('makeBtn').onclick=()=>{const o=formData();if(!o.h||!o.d){toast('Add your name and date');return}if(!o.p&&!o.e){toast('Add a phone or email for RSVPs');return}
+  const L=linkFor(o);$('outLink').textContent=L;$('out').classList.remove('hidden');$('out').scrollIntoView({behavior:'smooth'})};
+$('copyBtn').onclick=()=>{navigator.clipboard.writeText($('outLink').textContent).then(()=>toast('Link copied'))};
+$('shareBtn').onclick=()=>{const L=$('outLink').textContent;if(navigator.share)navigator.share({title:'Favorite Things Party',text:"You're invited to my Favorite Things Party!",url:L}).catch(()=>{});else{navigator.clipboard.writeText(L);toast('Link copied')}};
+
+route();
+</script>
+</body>
+</html>
