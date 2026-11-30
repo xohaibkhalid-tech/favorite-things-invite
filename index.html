@@ -60,6 +60,8 @@ input:focus,textarea:focus{outline:2px solid #e2c9a3;border-color:#c9ab80}
 .foot{text-align:center;font-size:13px;opacity:.7;margin-top:28px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:20px;font-size:15px;opacity:0;transition:.3s;pointer-events:none}
 .toast.show{opacity:.95}
+.qrwrap{margin-top:18px;border-top:1px dashed var(--line);padding-top:6px}
+#qrCanvas{display:block;width:62%;max-width:260px;margin:12px auto 0;border-radius:10px;box-shadow:0 4px 14px rgba(82,60,36,.12)}
 .demo-tag{text-align:center;font-size:13px;letter-spacing:.15em;text-transform:uppercase;color:var(--sage);margin-bottom:10px;font-weight:600}
 </style>
 </head>
@@ -120,7 +122,7 @@ input:focus,textarea:focus{outline:2px solid #e2c9a3;border-color:#c9ab80}
   <p class="sub">Fill this in, then send the link by text.</p>
   <div class="panel">
     <label>Host name</label>
-    <input id="fHost" placeholder="Emily">
+    <input id="fHost" placeholder="Your name">
     <div class="row">
       <div><label>Date</label><input id="fDate" type="date"></div>
       <div><label>Time</label><input id="fTime" type="time" value="19:00"></div>
@@ -128,9 +130,9 @@ input:focus,textarea:focus{outline:2px solid #e2c9a3;border-color:#c9ab80}
     <label>What to bring</label>
     <textarea id="fBring" rows="2">Bring 3 favorite things under $10 each and go home with 3 new ones!</textarea>
     <label>Address</label>
-    <input id="fAddr" placeholder="123 Holly Lane, Anytown">
+    <input id="fAddr" placeholder="Street address, city">
     <label>RSVP by text <span>(phone, with country code, e.g. +1 555 123 4567)</span></label>
-    <input id="fPhone" type="tel" placeholder="+1 555 123 4567">
+    <input id="fPhone" type="tel" placeholder="Your mobile number">
     <label>RSVP by email <span>(optional)</span></label>
     <input id="fEmail" type="email" placeholder="you@email.com">
     <label>Extra note <span>(optional)</span></label>
@@ -146,6 +148,11 @@ input:focus,textarea:focus{outline:2px solid #e2c9a3;border-color:#c9ab80}
         <button class="btn" id="copyBtn">Copy link</button>
         <button class="btn sage" id="shareBtn">Share</button>
       </div>
+      <div class="qrwrap">
+        <p class="note" style="text-align:center">Your QR code. Add it to your printed card so guests can scan to RSVP.</p>
+        <canvas id="qrCanvas" width="640" height="640"></canvas>
+        <div class="actions"><button class="btn full" id="qrBtn">Download QR code</button></div>
+      </div>
     </div>
     <p class="note">Your details are stored only inside the link you send. Nothing is saved on any server. RSVP replies come straight to your phone or email.</p>
   </div>
@@ -156,6 +163,7 @@ input:focus,textarea:focus{outline:2px solid #e2c9a3;border-color:#c9ab80}
 </div>
 <div class="toast" id="toast"></div>
 
+<script src="qrcode.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const FAV=["Name","Color","Snack","Sweet treat","Drink","Coffee or tea order","Candle scent","Store","Restaurant","Flower","Little luxury"];
@@ -238,7 +246,18 @@ function formData(){return{h:$('fHost').value.trim(),d:$('fDate').value,t:$('fTi
 function linkFor(o){return location.origin+location.pathname+'#i='+enc(o)}
 $('previewBtn').onclick=()=>window.open(linkFor(formData()),'_blank');
 $('makeBtn').onclick=()=>{const o=formData();if(!o.h||!o.d){toast('Add your name and date');return}if(!o.p&&!o.e){toast('Add a phone or email for RSVPs');return}
-  const L=linkFor(o);$('outLink').textContent=L;$('out').classList.remove('hidden');$('out').scrollIntoView({behavior:'smooth'})};
+  const L=linkFor(o);$('outLink').textContent=L;drawQR(L);$('out').classList.remove('hidden');$('out').scrollIntoView({behavior:'smooth'})};
+function drawQR(L){
+  const q=qrcode(0,'M');q.addData(L);q.make();
+  const n=q.getModuleCount(),c=$('qrCanvas'),x=c.getContext('2d'),quiet=4,cell=Math.floor(c.width/(n+quiet*2)),off=Math.floor((c.width-cell*n)/2);
+  x.fillStyle='#fffaf2';x.fillRect(0,0,c.width,c.height);x.fillStyle='#523c24';
+  for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect(off+k*cell,off+r*cell,cell,cell);
+}
+$('qrBtn').onclick=()=>{const c=$('qrCanvas');
+  c.toBlob(b=>{const f=new File([b],'party-rsvp-qr.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'RSVP QR code'}).catch(()=>{});return}
+    const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='party-rsvp-qr.png';document.body.append(a);a.click();a.remove();});
+};
 $('copyBtn').onclick=()=>{navigator.clipboard.writeText($('outLink').textContent).then(()=>toast('Link copied'))};
 $('shareBtn').onclick=()=>{const L=$('outLink').textContent;if(navigator.share)navigator.share({title:'Favorite Things Party',text:"You're invited to my Favorite Things Party!",url:L}).catch(()=>{});else{navigator.clipboard.writeText(L);toast('Link copied')}};
 
